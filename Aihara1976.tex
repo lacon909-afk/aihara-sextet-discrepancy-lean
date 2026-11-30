@@ -1,0 +1,93 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=19mm,bottom=19mm,left=25mm,right=25mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{TeX Gyre Pagella}
+\setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.16]{SimSun}
+\setCJKsansfont[AutoFakeBold=2]{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Aihara 芳香六重体近似关系的双向无界偏差}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.2em}
+\linespread{1.1}
+\newcommand{\topic}[1]{\subsection*{\sffamily #1}}
+\renewcommand{\refname}{\sffamily 参考文献}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\sffamily Aihara 芳香六重体近似关系的双向无界偏差\par}
+\end{center}
+
+\noindent\textbf{摘要}\quad
+Aihara 在 1976 年提出，苯系烃具有唯一的最大 Clar 六重体构型时，所含芳香六重体数接近每个 Kekulé 结构的六重体型共振相互作用数。这个偏差没有与分子大小无关的统一界。具有 $3m+1$ 个六边形的分支链给出至少 $m/11$ 的正偏差，具有 $2m+1$ 个六边形的无分支之字链给出至多 $(3-m)/15$ 的负偏差。
+
+\topic{1\quad 原式与可检验的结论}
+
+设 $B$ 为苯系烃图，$K(B)$ 为完美匹配数，$H_i$ 为第 $i$ 个六边形，$B-H_i$ 表示删去它的六个顶点。令 $s(B,k)$ 为 $k$ 个顶点互不重叠、删去后余图仍有完美匹配的六边形集合数，$S(B)$ 是允许的最大 $k$。Aihara 的近似关系见原论文 \cite{aihara}。Gutman 在 1983 年第 43 号猜想中用以下式子转述，讨论满足 $s(B,S(B))=1$ 的情形 \cite{gutman}。
+\[
+F(B)=S(B)K(B)-2\sum_i K(B-H_i).
+\]
+设 $P_B(x)=\sum_{k\ge0}s(B,k)x^k$。对于本文所用的稠合方式，Gutman 的定理 36–37 给出 $K(B)=P_B(1)$ 和 $\sum_i K(B-H_i)=P'_B(1)$，因此
+\[
+\frac{F(B)}{K(B)}=S(B)-2\,\frac{P'_B(1)}{P_B(1)}.
+\tag{1}
+\]
+式 (1) 的正偏差和负偏差都能任意大。原作者用的是定性的接近关系，这里检验的是是否存在一个统一的绝对偏差上界。
+
+\topic{2\quad 两族的分子图与六重体计数}
+
+在六角晶格的轴坐标中，邻接差为 $\pm(1,0),\pm(0,1),\pm(-1,1)$。取
+\[
+A_i=(i,i-1)\quad (0\le i\le m),\qquad B_i=(i,i)\quad (0\le i<m).
+\]
+不加支环时，只有相邻的 $A_i,B_i,A_{i+1}$ 串成一条主链。加支环时，每个 $B_i$ 再接一个 $L_i=(i-1,i+1)$。这些新六边形只与对应的 $B_i$ 稠合。两个系统的内对偶都是树，可沿一条公共边逐个添上六边形，因此都没有孔。晶格里三格共顶点会使内对偶出现三角形，所以两族均无三个六边形共顶点，满足定理 36–37 的条件。
+
+按 $(1,0),(0,1),(-1,1),(-1,0),(0,-1),(1,-1)$ 的循环次序给六条边从 $0$ 编号。$B_i$ 的公共边编号为 $0,2,4$ 的子集，$A_i$ 的公共边编号为 $1,3$ 的子集，$L_i$ 只有一条公共边。各环取含所有公共边的三条隔边，合起来给出全图完美匹配。选取一组互不相邻的六边形时，删去它们的顶点，余下的匹配仍覆盖余图。相邻六边形共用顶点，无法同选。故 $P_B$ 是内对偶树的独立集生成多项式。
+
+\topic{3\quad 有支链的正偏差}
+
+有支链的每对 $(B_i,L_i)$ 最多选一个，另有 $m+1$ 个 $A_i$，所以最大可选 $2m+1$ 个。要达到上界，所有 $A_i$ 都必须选中，从而所有 $B_i$ 都必须排除，所有 $L_i$ 都必须选中，最大集合唯一。
+
+逐步添上一组 $A_i,B_i,L_i$。以前一组的 $B$ 为状态，状态分为未选、选中两种。若新 $B_i$ 选中，则 $A_i,L_i$ 都不能选。如果新 $B_i$ 未选，$L_i$ 可自由选取，且当旧 $B$ 也未选时 $A_i$ 可自由选取。计数多项式的递推矩阵为
+\[
+M(x)=\begin{pmatrix}(1+x)^2&1+x\\ x&x\end{pmatrix}.
+\]
+\clearpage
+未处理任何环时的状态列是 $(1,0)^{\mathsf T}$，最后处理 $A_m$ 时左乘 $(1+x,1)$。依次令 $K_m=P_m(1)$、$T_m=P_m'(1)$、$E_m=(2m+1)K_m-2T_m$。由 $M(x)$ 的迹 $1+3x+x^2$ 与行列式 $x^2+x^3$，代入 $x=1$ 及求导得
+\[
+K_{m+2}=5K_{m+1}-2K_m,\qquad
+E_{m+2}=5E_{m+1}-2E_m+2K_m.
+\]
+初值为 $K_0=2,K_1=9$ 和 $E_0=0,E_1=1$。显然 $0<K_m\le K_{m+1}\le5K_m$，可由第一式归纳验证。令 $U_m=11E_m-mK_m$，则
+\[
+U_{m+2}=5U_{m+1}-2U_m+26K_m-5K_{m+1}.
+\]
+右端最后两项之和至少为 $K_m$。由 $U_0=0,U_1=2$ 可归纳出 $0\le U_m\le U_{m+1}$，所以 $E_m/K_m\ge m/11$。
+这族图由角挤合的三亚苯单元组成，图族和 $K_m$ 已见于 Cyvin 等的计数工作 \cite{cyvin}。这里所需的是 $K_m$ 和 $T_m$ 的组合及其随链长增长的正偏差下界。
+
+\topic{4\quad 无支链的负偏差}
+
+无支链是 $h=2m+1$ 个六边形的之字链。其独立集多项式满足 $P_{h+2}=P_{h+1}+xP_h$，按首点是否选中分解。长度 $h$ 的路径若选了 $m+1$ 个点，必须把剩余 $m$ 个点恰好各放在相邻的两个选点之间，所以最大集合唯一。设 $K_h=P_h(1)=\mathrm{Fib}_{h+2}$、$T_h=P_h'(1)$。由多项式递推求导，可归纳得
+\[
+5T_h+(h+2)\mathrm{Fib}_{h+1}=2(h+1)K_h.
+\]
+又有 $\mathrm{Fib}_{h+1}\le 2K_h/3$（$h\ge1$）。代入式 (1) 即得 $F(B)/K(B)\le(7-h)/30=(3-m)/15$。Došlić 已给出该族的等价六元共轭回路公式 $2T_h$ 与渐近率 \cite{doslic}，由此也能推出负向无界。
+
+\topic{5\quad Lean 验证}
+
+配套源码核对整数六角坐标的邻接关系、两族独立选环的计数递推和整数交叉相乘后的界。主定理 \texttt{Aihara1976.two\_sided\_unbounded} 对任意自然数阈值给出两方向的见证。由平面六角晶格到独立选环的论证见第 2 节，由六重体多项式转成 Kekulé 结构计数的关系使用 Gutman 的定理 \cite{gutman}。
+
+\begin{thebibliography}{9}
+\bibitem{aihara}
+J. Aihara，\emph{On the Number of Aromatic Sextets in a Benzenoid Hydrocarbon}，
+Bull. Chem. Soc. Jpn. 49 (1976), 1429–1430。\href{https://doi.org/10.1246/bcsj.49.1429}{期刊原文}。
+\bibitem{gutman}
+I. Gutman，\emph{Topological Properties of Benzenoid Systems. XXI. Theorems, Conjectures, Unsolved Problems}，
+Croat. Chem. Acta 56 (1983), 365–374。\href{https://hrcak.srce.hr/file/286450}{原文}。
+\bibitem{cyvin}
+S. J. Cyvin 等，\emph{Kekulé Structure Counts for Some Classes of All-Benzenoid and All-Coronoid Hydrocarbons}，Monatsh. Chem. 122 (1991), 771–787。\href{https://doi.org/10.1007/BF00815917}{论文}。
+\bibitem{doslic}
+T. Došlić，\emph{Counting Conjugated Circuits in Benzenoid Chains}，MATCH Commun. Math. Comput. Chem. 65 (2011), 775–784。\href{https://match.pmf.kg.ac.rs/electronic_versions/Match65/n3/match65n3_775-784.pdf}{论文}。
+\end{thebibliography}
+\end{document}
